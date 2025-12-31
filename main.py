@@ -4,6 +4,7 @@ import yfinance as yf
 import requests as rq
 from bs4 import BeautifulSoup as bs 
 
+# graphing function to plot the graphs of the respective stocks
 def make_graph(stock_data, revenue_data, stock):
     stock_data_specific = stock_data[stock_data.Date <= '2021-06-14']
     revenue_data_specific = revenue_data[revenue_data.Date <= '2021-04-30']
@@ -24,12 +25,12 @@ def make_graph(stock_data, revenue_data, stock):
     plt.tight_layout()
     plt.show()
 
-#question 1 
+#getting ticker data for TSLA stocks via Yfinance
 tesla = yf.Ticker("TSLA")
 tesla_data = tesla.history(period="max")
 tesla_data.reset_index(inplace=True)
 
-#question 2 
+#extracting/scrapping data for TSLA stocks via beautifulsoup
 url = "https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBMDeveloperSkillsNetwork-PY0220EN-SkillsNetwork/labs/project/revenue.htm"
 html_data=rq.get(url).text
 soup = bs(html_data, "html.parser")
@@ -59,15 +60,15 @@ tesla_revenue.dropna(inplace=True)
 
 tesla_revenue = tesla_revenue[tesla_revenue['Revenue'] != ""]
 
-print(tesla_revenue.tail(5))
+print(tesla_revenue.tail(5)) #printing last 5 values of Tesla's revenue table.
 
-#question 3
+#getting ticker data for GME via Yfinance
 
 gme = yf.Ticker("GME")
 gme_data = gme.history(period="max")
 gme_data.reset_index(inplace=True)
 
-#question 4
+#extracting/scrapping GME data using BeautifulSoup
 
 url2="https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBMDeveloperSkillsNetwork-PY0220EN-SkillsNetwork/labs/project/stock.html"
 html2=rq.get(url2).text
@@ -99,16 +100,14 @@ gme_revenue.dropna(inplace=True)
 
 gme_revenue = gme_revenue[gme_revenue['Revenue'] != ""]
 
-print(gme_revenue.tail(5))
-
-print(type(tesla_data))
-print(type(tesla_revenue))
+print(gme_revenue.tail(5)) #printing last 5 entries of the GME revenue table.
 
 
-# question 5
+
+# Plotting Tsla graph
 
 make_graph(tesla_data, tesla_revenue, 'tesla')
 
-# question 6
+# Plotting gme graph
 
 make_graph(gme_data, gme_revenue, 'gme')
